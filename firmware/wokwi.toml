@@ -1,0 +1,6 @@
+# Extensión Wokwi para VS Code. Primero compila con ./compilar.sh
+# La extensión trae incluido el Private Gateway: la ESP32 simulada ve la Mac como host.wokwi.internal.
+[wokwi]
+version = 1
+firmware = 'build/sketch.ino.merged.bin'
+elf = 'build/sketch.ino.elf'

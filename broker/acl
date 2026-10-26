@@ -1,0 +1,12 @@
+# nodo1 = ESP32
+user nodo1
+topic write invernadero/fresa/nodo1/telemetria
+topic write invernadero/fresa/nodo1/estado
+topic write invernadero/fresa/nodo1/alerta
+topic write invernadero/fresa/nodo1/confirmacion
+topic read invernadero/fresa/nodo1/comando/#
+
+# panel = Node-RED
+user panel
+topic read invernadero/fresa/#
+topic write invernadero/fresa/nodo1/comando/#

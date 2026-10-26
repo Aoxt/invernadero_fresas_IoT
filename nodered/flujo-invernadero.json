@@ -1,0 +1,1528 @@
+[
+ {
+  "id": "uiBase",
+  "type": "ui-base",
+  "name": "Invernadero",
+  "path": "/dashboard",
+  "appIcon": "",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "headerContent": "page",
+  "navigationStyle": "none",
+  "titleBarStyle": "default",
+  "showReconnectNotification": true,
+  "notificationDisplayTime": 1,
+  "showDisconnectNotification": true,
+  "allowInstall": false
+ },
+ {
+  "id": "uiTheme",
+  "type": "ui-theme",
+  "name": "Fresa",
+  "colors": {
+   "surface": "#b3263e",
+   "primary": "#b3263e",
+   "bgPage": "#f6f4f2",
+   "groupBg": "#ffffff",
+   "groupOutline": "#e4dfdb"
+  },
+  "sizes": {
+   "density": "default",
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "8px",
+   "widgetGap": "12px"
+  }
+ },
+ {
+  "id": "uiPage",
+  "type": "ui-page",
+  "name": "Invernadero de fresa · nodo1",
+  "ui": "uiBase",
+  "path": "/",
+  "icon": "sprout",
+  "layout": "grid",
+  "theme": "uiTheme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": 0,
+    "cols": 3
+   },
+   {
+    "name": "Tablet",
+    "px": 576,
+    "cols": 6
+   },
+   {
+    "name": "Small Desktop",
+    "px": 768,
+    "cols": 9
+   },
+   {
+    "name": "Desktop",
+    "px": 1024,
+    "cols": 12
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "gEstado",
+  "type": "ui-group",
+  "name": "Estado del nodo",
+  "page": "uiPage",
+  "width": 6,
+  "height": 1,
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gControl",
+  "type": "ui-group",
+  "name": "Control manual",
+  "page": "uiPage",
+  "width": 6,
+  "height": 1,
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gAmbiente",
+  "type": "ui-group",
+  "name": "Ambiente",
+  "page": "uiPage",
+  "width": 6,
+  "height": 1,
+  "order": 3,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gSuelo",
+  "type": "ui-group",
+  "name": "Suelo",
+  "page": "uiPage",
+  "width": 6,
+  "height": 1,
+  "order": 4,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gHistorial",
+  "type": "ui-group",
+  "name": "Historial (últimas 6 h)",
+  "page": "uiPage",
+  "width": 12,
+  "height": 1,
+  "order": 5,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gAlertas",
+  "type": "ui-group",
+  "name": "Alertas",
+  "page": "uiPage",
+  "width": 12,
+  "height": 1,
+  "order": 6,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "broker1",
+  "type": "mqtt-broker",
+  "name": "Mosquitto local (panel)",
+  "broker": "localhost",
+  "port": "1883",
+  "clientid": "nodered-panel",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true
+ },
+ {
+  "id": "tabPanel",
+  "type": "tab",
+  "label": "Panel invernadero",
+  "info": "Panel del invernadero de fresa. Escucha invernadero/fresa/nodo1/# con el usuario panel y manda comandos a invernadero/fresa/nodo1/comando/#."
+ },
+ {
+  "id": "inTele",
+  "type": "mqtt in",
+  "z": "tabPanel",
+  "name": "telemetria",
+  "topic": "invernadero/fresa/nodo1/telemetria",
+  "qos": "0",
+  "datatype": "json",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 120,
+  "wires": [
+   [
+    "fnRepartir",
+    "fnEstadoPanel",
+    "fnAlertasActivas",
+    "fnCsvTele",
+    "trVigia",
+    "dbgTele"
+   ]
+  ]
+ },
+ {
+  "id": "inEstado",
+  "type": "mqtt in",
+  "z": "tabPanel",
+  "name": "estado (retenido)",
+  "topic": "invernadero/fresa/nodo1/estado",
+  "qos": "1",
+  "datatype": "utf8",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 300,
+  "wires": [
+   [
+    "fnEstadoPanel"
+   ]
+  ]
+ },
+ {
+  "id": "inAlerta",
+  "type": "mqtt in",
+  "z": "tabPanel",
+  "name": "alerta",
+  "topic": "invernadero/fresa/nodo1/alerta",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 520,
+  "wires": [
+   [
+    "fnBitacora",
+    "fnCsvAlerta",
+    "fnAviso"
+   ]
+  ]
+ },
+ {
+  "id": "inConf",
+  "type": "mqtt in",
+  "z": "tabPanel",
+  "name": "confirmacion",
+  "topic": "invernadero/fresa/nodo1/confirmacion",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "broker1",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 150,
+  "y": 680,
+  "wires": [
+   [
+    "fnConfirmacion"
+   ]
+  ]
+ },
+ {
+  "id": "fnRepartir",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "repartir telemetría",
+  "func": "// Reparte la telemetría a medidores y gráficas. Los valores null (sensor en falla) no se grafican.\nconst t = msg.payload || {};\nconst v = (clave, topic) => (t[clave] === null || t[clave] === undefined) ? null : { payload: t[clave], topic };\nreturn [\n    v('temp_c', 'Temperatura'),\n    v('hr_pct', 'Humedad'),\n    v('vpd_kpa', 'VPD'),\n    v('suelo1_pct', 'Maceta 1'),\n    v('suelo2_pct', 'Maceta 2'),\n    [v('temp_c', 'Temperatura (°C)'), v('hr_pct', 'Humedad relativa (%)')],\n    [v('suelo1_pct', 'Maceta 1 (%)'), v('suelo2_pct', 'Maceta 2 (%)')],\n    v('vpd_kpa', 'VPD (kPa)')\n];",
+  "outputs": 8,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 80,
+  "wires": [
+   [
+    "gTemp"
+   ],
+   [
+    "gHr"
+   ],
+   [
+    "gVpd"
+   ],
+   [
+    "gS1"
+   ],
+   [
+    "gS2"
+   ],
+   [
+    "chAmb"
+   ],
+   [
+    "chSuelo"
+   ],
+   [
+    "chVpd"
+   ]
+  ]
+ },
+ {
+  "id": "gTemp",
+  "type": "ui-gauge",
+  "z": "tabPanel",
+  "name": "",
+  "group": "gAmbiente",
+  "order": 1,
+  "value": "payload",
+  "valueType": "msg",
+  "width": 2,
+  "height": 3,
+  "gtype": "gauge-34",
+  "gstyle": "rounded",
+  "title": "Temperatura",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "°C",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#4c8bd6"
+   },
+   {
+    "from": 18,
+    "color": "#3c9a5f"
+   },
+   {
+    "from": 25,
+    "color": "#e0a32e"
+   },
+   {
+    "from": 30,
+    "color": "#c8372d"
+   }
+  ],
+  "min": 0,
+  "max": 40,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 700,
+  "y": 20,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "gHr",
+  "type": "ui-gauge",
+  "z": "tabPanel",
+  "name": "",
+  "group": "gAmbiente",
+  "order": 2,
+  "value": "payload",
+  "valueType": "msg",
+  "width": 2,
+  "height": 3,
+  "gtype": "gauge-34",
+  "gstyle": "rounded",
+  "title": "Humedad relativa",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#e0a32e"
+   },
+   {
+    "from": 60,
+    "color": "#3c9a5f"
+   },
+   {
+    "from": 75,
+    "color": "#e0a32e"
+   },
+   {
+    "from": 80,
+    "color": "#c8372d"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 700,
+  "y": 60,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "gVpd",
+  "type": "ui-gauge",
+  "z": "tabPanel",
+  "name": "",
+  "group": "gAmbiente",
+  "order": 3,
+  "value": "payload",
+  "valueType": "msg",
+  "width": 2,
+  "height": 3,
+  "gtype": "gauge-34",
+  "gstyle": "rounded",
+  "title": "VPD",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "kPa",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#4c8bd6"
+   },
+   {
+    "from": 0.8,
+    "color": "#3c9a5f"
+   },
+   {
+    "from": 1.2,
+    "color": "#e0a32e"
+   }
+  ],
+  "min": 0,
+  "max": 2,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 700,
+  "y": 100,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "gS1",
+  "type": "ui-gauge",
+  "z": "tabPanel",
+  "name": "",
+  "group": "gSuelo",
+  "order": 1,
+  "value": "payload",
+  "valueType": "msg",
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-34",
+  "gstyle": "rounded",
+  "title": "Maceta 1",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#c8372d"
+   },
+   {
+    "from": 20,
+    "color": "#e0a32e"
+   },
+   {
+    "from": 35,
+    "color": "#3c9a5f"
+   },
+   {
+    "from": 90,
+    "color": "#4c8bd6"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 700,
+  "y": 140,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "gS2",
+  "type": "ui-gauge",
+  "z": "tabPanel",
+  "name": "",
+  "group": "gSuelo",
+  "order": 2,
+  "value": "payload",
+  "valueType": "msg",
+  "width": 3,
+  "height": 3,
+  "gtype": "gauge-34",
+  "gstyle": "rounded",
+  "title": "Maceta 2",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": 0,
+    "color": "#c8372d"
+   },
+   {
+    "from": 20,
+    "color": "#e0a32e"
+   },
+   {
+    "from": 35,
+    "color": "#3c9a5f"
+   },
+   {
+    "from": 90,
+    "color": "#4c8bd6"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 700,
+  "y": 180,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "txtSueloAyuda",
+  "type": "ui-text",
+  "z": "tabPanel",
+  "group": "gSuelo",
+  "order": 3,
+  "width": 6,
+  "height": 1,
+  "name": "",
+  "label": "",
+  "format": "Riego abajo de 35 % · objetivo 55 % · encharcado arriba de 90 %",
+  "layout": "row-center",
+  "style": false,
+  "font": "",
+  "fontSize": 14,
+  "color": "#717171",
+  "wrapText": true,
+  "className": "",
+  "value": "",
+  "valueType": "str",
+  "x": 700,
+  "y": 880,
+  "wires": []
+ },
+ {
+  "id": "chAmb",
+  "type": "ui-chart",
+  "z": "tabPanel",
+  "group": "gHistorial",
+  "name": "",
+  "label": "Temperatura y humedad",
+  "order": 1,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "auto",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "0",
+  "ymax": "100",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "false",
+  "pointRadius": 4,
+  "showLegend": true,
+  "removeOlder": 6,
+  "removeOlderUnit": "3600",
+  "removeOlderPoints": "",
+  "colors": [
+   "#c8372d",
+   "#4c8bd6",
+   "#a347e1",
+   "#d62728",
+   "#ff9896",
+   "#9467bd",
+   "#c5b0d5",
+   "#2ca02c",
+   "#ff7f0e"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 4,
+  "height": 5,
+  "className": "",
+  "interpolation": "linear",
+  "x": 700,
+  "y": 220,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "chSuelo",
+  "type": "ui-chart",
+  "z": "tabPanel",
+  "group": "gHistorial",
+  "name": "",
+  "label": "Humedad del suelo",
+  "order": 2,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "auto",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "%",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "0",
+  "ymax": "100",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "false",
+  "pointRadius": 4,
+  "showLegend": true,
+  "removeOlder": 6,
+  "removeOlderUnit": "3600",
+  "removeOlderPoints": "",
+  "colors": [
+   "#8a5a2b",
+   "#3c9a5f",
+   "#a347e1",
+   "#d62728",
+   "#ff9896",
+   "#9467bd",
+   "#c5b0d5",
+   "#2ca02c",
+   "#ff7f0e"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 4,
+  "height": 5,
+  "className": "",
+  "interpolation": "linear",
+  "x": 700,
+  "y": 260,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "chVpd",
+  "type": "ui-chart",
+  "z": "tabPanel",
+  "group": "gHistorial",
+  "name": "",
+  "label": "VPD",
+  "order": 3,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "",
+  "xAxisPropertyType": "timestamp",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "auto",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "kPa",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "0",
+  "ymax": "2",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "false",
+  "pointRadius": 4,
+  "showLegend": true,
+  "removeOlder": 6,
+  "removeOlderUnit": "3600",
+  "removeOlderPoints": "",
+  "colors": [
+   "#3c9a5f",
+   "#a347e1",
+   "#d62728",
+   "#ff9896",
+   "#9467bd",
+   "#c5b0d5",
+   "#2ca02c",
+   "#ff7f0e"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 4,
+  "height": 5,
+  "className": "",
+  "interpolation": "linear",
+  "x": 700,
+  "y": 300,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "fnEstadoPanel",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "estado del panel",
+  "func": "// Junta telemetría, estado retenido y el vigía en un solo objeto para el tablero.\nconst s = flow.get('panel') || { telemetria: null, estado: null, sinDatos: true };\nif (msg.topic === 'vigia') {\n    s.sinDatos = true;\n} else if (msg.topic.endsWith('/estado')) {\n    s.estado = String(msg.payload);\n} else if (msg.topic.endsWith('/telemetria')) {\n    s.telemetria = msg.payload;\n    s.sinDatos = false;\n}\nflow.set('panel', s);\nreturn { payload: s };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 300,
+  "wires": [
+   [
+    "tplEstado"
+   ]
+  ]
+ },
+ {
+  "id": "trVigia",
+  "type": "trigger",
+  "z": "tabPanel",
+  "name": "sin datos en 30 s",
+  "op1": "",
+  "op2": "sin_datos",
+  "op1type": "nul",
+  "op2type": "str",
+  "duration": "30",
+  "extend": true,
+  "overrideDelay": false,
+  "units": "s",
+  "reset": "",
+  "bytopic": "all",
+  "topic": "topic",
+  "outputs": 1,
+  "x": 430,
+  "y": 360,
+  "wires": [
+   [
+    "chVigia"
+   ]
+  ]
+ },
+ {
+  "id": "chVigia",
+  "type": "change",
+  "z": "tabPanel",
+  "name": "topic = vigia",
+  "rules": [
+   {
+    "t": "set",
+    "p": "topic",
+    "pt": "msg",
+    "to": "vigia",
+    "tot": "str"
+   }
+  ],
+  "x": 620,
+  "y": 360,
+  "wires": [
+   [
+    "fnEstadoPanel"
+   ]
+  ]
+ },
+ {
+  "id": "tplEstado",
+  "type": "ui-template",
+  "z": "tabPanel",
+  "group": "gEstado",
+  "page": "",
+  "ui": "",
+  "name": "indicadores",
+  "order": 1,
+  "width": 6,
+  "height": 0,
+  "head": "",
+  "format": "<template>\n  <div class=\"inv-tablero\">\n    <div v-for=\"c in chips\" :key=\"c.k\" :class=\"['inv-chip', 'inv-' + (c.tono || 'neutro')]\">\n      <div class=\"inv-k\">{{ c.k }}</div>\n      <div class=\"inv-v\">{{ c.v }}</div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    chips () {\n      const s = (this.msg && this.msg.payload) || {}\n      const t = s.telemetria || {}\n      const sn = (v, si, no) => v === true ? si : v === false ? no : '—'\n      const riego = (r) => r === 'bloqueado' ? 'mal' : r === 'pausado' ? 'aviso' : r === 'regando' ? 'activo' : 'neutro'\n      const fallas = (t.fallas || []).join(', ')\n      return [\n        { k: 'Nodo', v: s.estado === 'en_linea' ? 'En línea' : s.estado === 'desconectado' ? 'Desconectado' : '—',\n          tono: s.estado === 'en_linea' ? 'ok' : s.estado ? 'mal' : 'neutro' },\n        { k: 'Datos', v: s.sinDatos ? 'Sin datos (30 s)' : 'Recibiendo', tono: s.sinDatos ? 'mal' : 'ok' },\n        { k: 'Calidad', v: t.calidad ? t.calidad + (fallas ? ': ' + fallas : '') : '—',\n          tono: t.calidad === 'ok' ? 'ok' : t.calidad ? 'aviso' : 'neutro' },\n        { k: 'Depósito', v: sn(t.deposito_con_agua, 'Con agua', 'Vacío'),\n          tono: t.deposito_con_agua === false ? 'mal' : t.deposito_con_agua ? 'ok' : 'neutro' },\n        { k: 'Bomba 1', v: sn(t.bomba1, 'Encendida', 'Apagada'), tono: t.bomba1 ? 'activo' : 'neutro' },\n        { k: 'Riego 1', v: t.riego1 || '—', tono: riego(t.riego1) },\n        { k: 'Bomba 2', v: sn(t.bomba2, 'Encendida', 'Apagada'), tono: t.bomba2 ? 'activo' : 'neutro' },\n        { k: 'Riego 2', v: t.riego2 || '—', tono: riego(t.riego2) },\n        { k: 'Extractor', v: sn(t.extractor, 'Encendido', 'Apagado'), tono: t.extractor ? 'activo' : 'neutro' },\n        { k: 'Modo extractor', v: t.modo_extractor || '—', tono: t.modo_extractor === 'manual' ? 'aviso' : 'neutro' },\n        { k: 'Última lectura', v: t.ts ? t.ts.slice(11, 19) : '—', tono: 'neutro' },\n        { k: 'Secuencia', v: t.seq !== undefined ? '#' + t.seq : '—', tono: 'neutro' }\n      ]\n    }\n  }\n}\n</script>\n\n<style>\n.inv-tablero { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; width: 100%; }\n.inv-chip { border-radius: 8px; padding: 8px 10px; border: 1px solid #e4dfdb; background: #faf9f8; }\n.inv-k { font-size: 12px; color: #6b6560; }\n.inv-v { font-size: 15px; font-weight: 600; color: #2b2724; margin-top: 2px; }\n.inv-ok { background: #e8f4ec; border-color: #b9dcc5; }\n.inv-ok .inv-v { color: #22663b; }\n.inv-mal { background: #fbe9e7; border-color: #efbdb7; }\n.inv-mal .inv-v { color: #a12a20; }\n.inv-aviso { background: #fdf3e0; border-color: #f0d49c; }\n.inv-aviso .inv-v { color: #8a5b00; }\n.inv-activo { background: #e6effa; border-color: #b5cdec; }\n.inv-activo .inv-v { color: #1f4f8c; }\n</style>",
+  "storeOutMessages": true,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 700,
+  "y": 340,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "btn_bomba1_PULSO",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Bomba 1 · PULSO",
+  "order": 1,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica PULSO en comando/bomba1",
+  "color": "#ffffff",
+  "bgcolor": "#4c8bd6",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "PULSO",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/bomba1",
+  "topicType": "str",
+  "buttonColor": "#4c8bd6",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 420,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_bomba1_OFF",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Bomba 1 · OFF",
+  "order": 2,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica OFF en comando/bomba1",
+  "color": "#ffffff",
+  "bgcolor": "#6b6560",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "OFF",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/bomba1",
+  "topicType": "str",
+  "buttonColor": "#6b6560",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 450,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_bomba1_AUTO",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Bomba 1 · AUTO",
+  "order": 3,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica AUTO en comando/bomba1",
+  "color": "#ffffff",
+  "bgcolor": "#3c9a5f",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "AUTO",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/bomba1",
+  "topicType": "str",
+  "buttonColor": "#3c9a5f",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 480,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_bomba2_PULSO",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Bomba 2 · PULSO",
+  "order": 4,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica PULSO en comando/bomba2",
+  "color": "#ffffff",
+  "bgcolor": "#4c8bd6",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "PULSO",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/bomba2",
+  "topicType": "str",
+  "buttonColor": "#4c8bd6",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 510,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_bomba2_OFF",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Bomba 2 · OFF",
+  "order": 5,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica OFF en comando/bomba2",
+  "color": "#ffffff",
+  "bgcolor": "#6b6560",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "OFF",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/bomba2",
+  "topicType": "str",
+  "buttonColor": "#6b6560",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 540,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_bomba2_AUTO",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Bomba 2 · AUTO",
+  "order": 6,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica AUTO en comando/bomba2",
+  "color": "#ffffff",
+  "bgcolor": "#3c9a5f",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "AUTO",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/bomba2",
+  "topicType": "str",
+  "buttonColor": "#3c9a5f",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 570,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_extractor_ON",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Extractor · ON",
+  "order": 7,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica ON en comando/extractor",
+  "color": "#ffffff",
+  "bgcolor": "#4c8bd6",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "ON",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/extractor",
+  "topicType": "str",
+  "buttonColor": "#4c8bd6",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 600,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_extractor_OFF",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Extractor · OFF",
+  "order": 8,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica OFF en comando/extractor",
+  "color": "#ffffff",
+  "bgcolor": "#6b6560",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "OFF",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/extractor",
+  "topicType": "str",
+  "buttonColor": "#6b6560",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 630,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "btn_extractor_AUTO",
+  "type": "ui-button",
+  "z": "tabPanel",
+  "group": "gControl",
+  "name": "",
+  "label": "Extractor · AUTO",
+  "order": 9,
+  "width": 2,
+  "height": 1,
+  "emulateClick": false,
+  "tooltip": "Publica AUTO en comando/extractor",
+  "color": "#ffffff",
+  "bgcolor": "#3c9a5f",
+  "className": "",
+  "icon": "",
+  "iconPosition": "left",
+  "payload": "AUTO",
+  "payloadType": "str",
+  "topic": "invernadero/fresa/nodo1/comando/extractor",
+  "topicType": "str",
+  "buttonColor": "#3c9a5f",
+  "textColor": "#ffffff",
+  "iconColor": "",
+  "enableClick": true,
+  "enablePointerdown": false,
+  "pointerdownPayload": "",
+  "pointerdownPayloadType": "str",
+  "enablePointerup": false,
+  "pointerupPayload": "",
+  "pointerupPayloadType": "str",
+  "x": 160,
+  "y": 660,
+  "wires": [
+   [
+    "outCmd"
+   ]
+  ]
+ },
+ {
+  "id": "outCmd",
+  "type": "mqtt out",
+  "z": "tabPanel",
+  "name": "comando (QoS 1)",
+  "topic": "",
+  "qos": "1",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "broker1",
+  "x": 440,
+  "y": 540,
+  "wires": []
+ },
+ {
+  "id": "fnConfirmacion",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "formato confirmación",
+  "func": "// Texto con la última confirmación del nodo a un comando.\nconst c = msg.payload || {};\nconst hora = c.ts ? c.ts.slice(11, 19) : new Date().toLocaleTimeString('es-MX');\nmsg.payload = `${c.aceptada ? '✅ Aceptada' : '⛔ Rechazada'}: ${c.actuador} ${c.orden} (${c.detalle}) · ${hora}`;\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 680,
+  "wires": [
+   [
+    "txtConf"
+   ]
+  ]
+ },
+ {
+  "id": "txtConf",
+  "type": "ui-text",
+  "z": "tabPanel",
+  "group": "gControl",
+  "order": 20,
+  "width": 6,
+  "height": 1,
+  "name": "",
+  "label": "Última confirmación",
+  "format": "{{msg.payload}}",
+  "layout": "col-center",
+  "style": false,
+  "font": "",
+  "fontSize": 14,
+  "color": "#717171",
+  "wrapText": true,
+  "className": "",
+  "value": "payload",
+  "valueType": "msg",
+  "x": 700,
+  "y": 680,
+  "wires": []
+ },
+ {
+  "id": "fnAlertasActivas",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "alertas activas",
+  "func": "// Tabla de alertas activas según el campo \"alertas\" de la telemetría.\nconst textos = flow.get('textosAlerta') || {};\nconst ids = (msg.payload && msg.payload.alertas) || [];\nconst filas = ids.map(id => ({ alerta: id, descripcion: textos[id] || '' }));\nconst firma = JSON.stringify(filas);\nif (firma === context.get('ultima')) return null;   // solo actualizar si cambió\ncontext.set('ultima', firma);\nreturn { payload: filas.length ? filas : [{ alerta: 'Sin alertas activas', descripcion: '' }] };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 420,
+  "wires": [
+   [
+    "tblActivas"
+   ]
+  ]
+ },
+ {
+  "id": "tblActivas",
+  "type": "ui-table",
+  "z": "tabPanel",
+  "group": "gAlertas",
+  "name": "",
+  "label": "Activas ahora",
+  "order": 1,
+  "width": 4,
+  "height": 0,
+  "maxrows": 0,
+  "passthru": false,
+  "autocols": false,
+  "showSearch": false,
+  "deselect": true,
+  "selectionType": "none",
+  "columns": [
+   {
+    "title": "Alerta",
+    "key": "alerta",
+    "keyType": "key",
+    "type": "text",
+    "width": "",
+    "align": "start"
+   },
+   {
+    "title": "Descripción",
+    "key": "descripcion",
+    "keyType": "key",
+    "type": "text",
+    "width": "",
+    "align": "start"
+   }
+  ],
+  "mobileBreakpoint": "sm",
+  "mobileBreakpointType": "defaults",
+  "action": "replace",
+  "className": "",
+  "x": 700,
+  "y": 420,
+  "wires": []
+ },
+ {
+  "id": "fnBitacora",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "bitácora de alertas",
+  "func": "// Bitácora de eventos de alerta (últimos 50) para la tabla.\nconst a = msg.payload || {};\nconst textos = flow.get('textosAlerta') || {};\nif (a.alerta) { textos[a.alerta] = a.mensaje; flow.set('textosAlerta', textos); }\nconst lista = flow.get('bitacora') || [];\nlista.unshift({\n    hora: a.ts ? a.ts.replace('T', ' ').slice(0, 19) : new Date().toLocaleString('es-MX'),\n    alerta: a.alerta,\n    evento: a.activa ? '🔴 activa' : '🟢 despejada',\n    mensaje: a.mensaje\n});\nlista.length = Math.min(lista.length, 50);\nflow.set('bitacora', lista);\nreturn { payload: lista };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 420,
+  "y": 520,
+  "wires": [
+   [
+    "tblBitacora"
+   ]
+  ]
+ },
+ {
+  "id": "tblBitacora",
+  "type": "ui-table",
+  "z": "tabPanel",
+  "group": "gAlertas",
+  "name": "",
+  "label": "Bitácora",
+  "order": 2,
+  "width": 8,
+  "height": 0,
+  "maxrows": 10,
+  "passthru": false,
+  "autocols": false,
+  "showSearch": true,
+  "deselect": true,
+  "selectionType": "none",
+  "columns": [
+   {
+    "title": "Hora",
+    "key": "hora",
+    "keyType": "key",
+    "type": "text",
+    "width": "",
+    "align": "start"
+   },
+   {
+    "title": "Alerta",
+    "key": "alerta",
+    "keyType": "key",
+    "type": "text",
+    "width": "",
+    "align": "start"
+   },
+   {
+    "title": "Evento",
+    "key": "evento",
+    "keyType": "key",
+    "type": "text",
+    "width": "",
+    "align": "start"
+   },
+   {
+    "title": "Mensaje",
+    "key": "mensaje",
+    "keyType": "key",
+    "type": "text",
+    "width": "",
+    "align": "start"
+   }
+  ],
+  "mobileBreakpoint": "sm",
+  "mobileBreakpointType": "defaults",
+  "action": "replace",
+  "className": "",
+  "x": 700,
+  "y": 520,
+  "wires": []
+ },
+ {
+  "id": "fnAviso",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "aviso emergente",
+  "func": "// Aviso emergente solo cuando una alerta se activa.\nconst a = msg.payload || {};\nif (!a.activa) return null;\nreturn { payload: `⚠️ ${a.mensaje}` };",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 410,
+  "y": 580,
+  "wires": [
+   [
+    "notif"
+   ]
+  ]
+ },
+ {
+  "id": "notif",
+  "type": "ui-notification",
+  "z": "tabPanel",
+  "ui": "uiBase",
+  "position": "top right",
+  "colorDefault": false,
+  "color": "#c8372d",
+  "displayTime": "6",
+  "showCountdown": true,
+  "outputs": 0,
+  "allowDismiss": true,
+  "dismissText": "Cerrar",
+  "allowConfirm": false,
+  "confirmText": "Confirmar",
+  "raw": false,
+  "className": "",
+  "name": "",
+  "x": 700,
+  "y": 580,
+  "wires": []
+ },
+ {
+  "id": "fnCsvTele",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "telemetria.csv",
+  "func": "const dir = env.get('DATOS_DIR');\nif (!dir) { node.warn('Falta DATOS_DIR (arranca Node-RED con iniciar-nodered.sh)'); return null; }\nconst q = (v) => {\n    if (v === null || v === undefined) return '';\n    const s = String(v);\n    return /[\",\\n;]/.test(s) ? '\"' + s.replace(/\"/g, '\"\"') + '\"' : s;\n};\nconst escribir = (archivo, columnas, fila) => {\n    fs.mkdirSync(dir, { recursive: true });\n    const ruta = path.join(dir, archivo);\n    if (!fs.existsSync(ruta)) fs.writeFileSync(ruta, columnas.join(',') + '\\n');\n    fs.appendFileSync(ruta, fila.map(q).join(',') + '\\n');\n};\nconst t = msg.payload || {};\nconst columnas = ['ts', 'seq', 'temp_c', 'hr_pct', 'vpd_kpa', 'suelo1_pct', 'suelo2_pct',\n    'suelo1_raw', 'suelo2_raw', 'deposito_con_agua', 'bomba1', 'bomba2', 'extractor', 'calidad', 'alertas'];\nconst fila = columnas.map(c => c === 'alertas' ? (t.alertas || []).join(';')\n    : c === 'ts' ? (t.ts || new Date().toISOString()) : t[c]);\nescribir('telemetria.csv', columnas, fila);\nreturn null;",
+  "outputs": 0,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [
+   {
+    "var": "fs",
+    "module": "fs"
+   },
+   {
+    "var": "path",
+    "module": "path"
+   }
+  ],
+  "x": 410,
+  "y": 240,
+  "wires": []
+ },
+ {
+  "id": "fnCsvAlerta",
+  "type": "function",
+  "z": "tabPanel",
+  "name": "alertas.csv",
+  "func": "const dir = env.get('DATOS_DIR');\nif (!dir) { node.warn('Falta DATOS_DIR (arranca Node-RED con iniciar-nodered.sh)'); return null; }\nconst q = (v) => {\n    if (v === null || v === undefined) return '';\n    const s = String(v);\n    return /[\",\\n;]/.test(s) ? '\"' + s.replace(/\"/g, '\"\"') + '\"' : s;\n};\nconst escribir = (archivo, columnas, fila) => {\n    fs.mkdirSync(dir, { recursive: true });\n    const ruta = path.join(dir, archivo);\n    if (!fs.existsSync(ruta)) fs.writeFileSync(ruta, columnas.join(',') + '\\n');\n    fs.appendFileSync(ruta, fila.map(q).join(',') + '\\n');\n};\nconst a = msg.payload || {};\nescribir('alertas.csv', ['ts', 'alerta', 'activa', 'mensaje'],\n    [a.ts || new Date().toISOString(), a.alerta, a.activa, a.mensaje]);\nreturn null;",
+  "outputs": 0,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [
+   {
+    "var": "fs",
+    "module": "fs"
+   },
+   {
+    "var": "path",
+    "module": "path"
+   }
+  ],
+  "x": 400,
+  "y": 480,
+  "wires": []
+ },
+ {
+  "id": "dbgTele",
+  "type": "debug",
+  "z": "tabPanel",
+  "name": "telemetria",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "x": 420,
+  "y": 180,
+  "wires": []
+ }
+]

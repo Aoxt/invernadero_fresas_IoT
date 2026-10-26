@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "author": "Equipo invernadero de fresa",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "rotate": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -120,
+      "left": -180,
+      "rotate": 0,
+      "attrs": {
+        "temperature": "22",
+        "humidity": "65"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 120,
+      "left": -260,
+      "rotate": 0,
+      "attrs": {
+        "value": "558"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 120,
+      "left": -160,
+      "rotate": 0,
+      "attrs": {
+        "value": "537"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rel1",
+      "top": -80,
+      "left": 200,
+      "rotate": 0,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rel2",
+      "top": 20,
+      "left": 200,
+      "rotate": 0,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rel3",
+      "top": 120,
+      "left": 200,
+      "rotate": 0,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -80,
+      "left": 420,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 20,
+      "left": 420,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 120,
+      "left": 420,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -110,
+      "left": 470,
+      "rotate": 0,
+      "attrs": {
+        "color": "blue",
+        "label": "Bomba 1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -10,
+      "left": 470,
+      "rotate": 0,
+      "attrs": {
+        "color": "blue",
+        "label": "Bomba 2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 90,
+      "left": 470,
+      "rotate": 0,
+      "attrs": {
+        "color": "limegreen",
+        "label": "Extractor"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw1",
+      "top": 340,
+      "left": -120,
+      "rotate": 0,
+      "attrs": {
+        "value": ""
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:4",
+      "green",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "pot2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot2:SIG",
+      "esp:35",
+      "orange",
+      []
+    ],
+    [
+      "rel1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rel1:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rel1:IN",
+      "esp:26",
+      "blue",
+      []
+    ],
+    [
+      "rel1:COM",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rel1:NO",
+      "r1:1",
+      "gold",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "gold",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rel2:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rel2:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rel2:IN",
+      "esp:25",
+      "blue",
+      []
+    ],
+    [
+      "rel2:COM",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rel2:NO",
+      "r2:1",
+      "gold",
+      []
+    ],
+    [
+      "r2:2",
+      "led2:A",
+      "gold",
+      []
+    ],
+    [
+      "led2:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rel3:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rel3:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rel3:IN",
+      "esp:27",
+      "blue",
+      []
+    ],
+    [
+      "rel3:COM",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rel3:NO",
+      "r3:1",
+      "gold",
+      []
+    ],
+    [
+      "r3:2",
+      "led3:A",
+      "gold",
+      []
+    ],
+    [
+      "led3:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "sw1:2",
+      "esp:13",
+      "yellow",
+      []
+    ],
+    [
+      "sw1:1",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

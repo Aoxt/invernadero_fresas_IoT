@@ -1,0 +1,28 @@
+# --- Secretos (nunca al repo) ---
+credenciales.txt
+firmware/secrets.h
+broker/passwordfile
+nodered/settings.js
+nodered/flows_cred.json
+nodered/.sessions.json
+nodered/.config*.json
+
+# --- Estado y registros locales ---
+broker/datos/
+*.log
+nodered/flows.json
+nodered/.flows*
+nodered/*.backup
+nodered/lib/
+nodered/node_modules/
+
+# CSV que genera el panel (cambian cada 5 s; en el repo solo van los ejemplos)
+datos/telemetria.csv
+datos/alertas.csv
+
+# --- Compilación ---
+firmware/build/
+.pio/
+
+# --- Sistema ---
+.DS_Store

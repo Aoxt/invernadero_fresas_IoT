@@ -1,0 +1,6 @@
+ts,seq,temp_c,hr_pct,vpd_kpa,suelo1_pct,suelo2_pct,suelo1_raw,suelo2_raw,deposito_con_agua,bomba1,bomba2,extractor,calidad,alertas
+2026-10-26T11:39:51-06:00,60,22,65,0.93,45.1,50,2234,2150,true,false,false,false,ok,
+2026-10-26T11:39:56-06:00,61,22,65,0.93,45.1,50,2234,2150,true,false,false,false,ok,
+2026-10-26T11:40:01-06:00,62,22,65,0.93,45.1,50,2234,2150,true,false,false,false,ok,
+2026-10-26T11:40:06-06:00,63,22,65,0.93,45.1,50,2234,2150,true,false,false,false,ok,
+2026-10-26T11:40:11-06:00,64,22,65,0.93,45.1,50,2234,2150,true,false,false,false,ok,
