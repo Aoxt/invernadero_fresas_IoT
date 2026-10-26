@@ -4,15 +4,19 @@ Guía detallada para poner a funcionar el sistema y probarlo. El resumen del pro
 
 ## 0. Primera vez en una computadora nueva
 
-```sh
-brew install mosquitto arduino-cli node      # macOS con Homebrew
-npm install -g --unsafe-perm node-red
-broker/crear-usuarios.sh                      # crea passwordfile y credenciales.txt
-cp firmware/secrets.example.h firmware/secrets.h   # y pon la contraseña de nodo1
-cd nodered && npm install && cp settings.example.js settings.js   # y llena credentialSecret y el hash de admin
-```
+Corre el instalador de tu sistema: `setup-mac.sh` o `setup-windows.bat`. Los pasos están en la sección "Instalación rápida" del [README](../README.md). Lo que hace por dentro:
 
-Para el hash de admin: `node-red admin hash-pw`. Después importa `nodered/flujo-invernadero.json` en el editor y escribe la contraseña de `panel` en el nodo del broker (más abajo se explica cómo).
+1. Instala Mosquitto, Node.js, Node-RED y arduino-cli (con Homebrew en Mac, con winget en Windows).
+2. Instala el core `esp32:esp32` y las bibliotecas de `firmware/libraries.txt`.
+3. Corre `node scripts/configurar.js`, que genera:
+   - `credenciales.txt`: contraseñas aleatorias de `nodo1`, `panel` y `admin`.
+   - `broker/passwordfile`.
+   - `firmware/secrets.h`, con la contraseña de `nodo1`.
+   - `nodered/settings.js`, con su `credentialSecret` y el hash de admin.
+   - `nodered/flows.json` y `flows_cred.json`: el panel con la contraseña de `panel` ya cifrada.
+4. Compila el firmware.
+
+Cada computadora tiene sus propias contraseñas: no se comparten ni se suben al repo.
 
 ## 1. Arrancar el broker (Mosquitto)
 
@@ -26,7 +30,7 @@ Queda escuchando en el puerto 1883 de todas las interfaces, para que la placa f�
 - `nodo1` (la ESP32) solo puede publicar en `telemetria`, `estado`, `alerta` y `confirmacion`, y solo puede leer `comando/#`.
 - `panel` (Node-RED) puede leer todo `invernadero/fresa/#` y publicar solo en `invernadero/fresa/nodo1/comando/#`.
 
-Las contraseñas están en `credenciales.txt` (raíz del repo, no se sube). `broker/crear-usuarios.sh -f` genera contraseñas nuevas para los dos usuarios. Para cambiar solo una: `mosquitto_passwd -b broker/passwordfile nodo1 NUEVA`. En ambos casos hay que reiniciar el broker y actualizar la contraseña en `firmware/secrets.h` o en Node-RED.
+Las contraseñas están en `credenciales.txt` (raíz del repo, no se sube). El instalador con `--regenerar` (Mac) o `-Regenerar` (Windows) genera contraseñas nuevas para todo. Para cambiar solo una: `mosquitto_passwd -b broker/passwordfile nodo1 NUEVA`, y luego actualízala a mano en `firmware/secrets.h` o en Node-RED. En los dos casos hay que reiniciar el broker.
 
 ## 2. Arrancar Node-RED y el panel
 
@@ -52,7 +56,7 @@ Además, cada telemetría se agrega a `datos/telemetria.csv` y cada alerta a `da
 
 El historial de las gráficas y la bitácora se guardan en memoria: se vacían al reiniciar Node-RED. Lo permanente está en los CSV.
 
-**En otra computadora:** el flujo está en `nodered/flujo-invernadero.json`. Hay que correr `npm install` dentro de `nodered/` (instala `@flowfuse/node-red-dashboard`), copiar `settings.example.js` como `settings.js` y llenarlo, importar el flujo (menú ☰ → Import) y escribir la contraseña de `panel` en el nodo del broker: doble clic en cualquier nodo MQTT → lápiz del broker → Security.
+**En otra computadora:** el instalador deja el flujo importado y conectado. Si cambian el flujo en el editor, expórtenlo (menú ☰ → Export → All flows) y guárdenlo como `nodered/flujo-invernadero.json` para subirlo al repo. Ese archivo no lleva contraseñas.
 
 ## 3. Correr la simulación en Wokwi para VS Code
 
@@ -63,7 +67,7 @@ La simulación tiene que correr en la extensión de VS Code, no en wokwi.com. La
 1. En VS Code instala la extensión **Wokwi Simulator**. La primera vez pide activar una licencia. Ese paso lo haces tú desde la extensión (F1 → *Wokwi: Request a New License*).
 2. Crea `secrets.h`: `cp secrets.example.h secrets.h` y pon la contraseña de `nodo1`. En esta Mac ya existe.
 3. En `sketch.ino` deja activo `#define BROKER_SIMULACION`.
-4. Compila: `./compilar.sh`. Usa `arduino-cli` con el core `esp32:esp32`, instala las bibliotecas de `libraries.txt` que falten y deja el firmware en `build/`.
+4. Compila: `./compilar.sh` (Windows: `compilar.bat`). Usa `arduino-cli` con el core `esp32:esp32`, instala las bibliotecas de `libraries.txt` que falten y deja el firmware en `build/`.
 5. Con el broker corriendo, abre `diagram.json` en VS Code y presiona F1 → *Wokwi: Start Simulator*. `wokwi.toml` le dice a la extensión dónde está el firmware.
 
 En el monitor serie debe salir `[mqtt] conectado`, y en el log del broker `New client connected ... u'nodo1'`.
@@ -81,7 +85,7 @@ Todo en `firmware/`.
 2. En `secrets.h` llena `SECRET_WIFI_SSID` y `SECRET_WIFI_PASS` con la red donde está la Mac.
 3. `MQTT_HOST` es la IP LAN de la Mac (`ipconfig getifaddr en0`). Hoy es `192.168.199.175`. **Reserven esa IP en el router (DHCP estático)**, porque si cambia, la placa ya no encuentra el broker.
 4. El firewall de macOS debe dejar entrar conexiones a `mosquitto` en el puerto 1883.
-5. Cambia `MODO_DEMO` a `0` y sube con `./compilar.sh --upload -p /dev/cu.usbserial-XXXX`, o desde el IDE de Arduino.
+5. Cambia `MODO_DEMO` a `0` y sube con `./compilar.sh --upload -p /dev/cu.usbserial-XXXX` (Windows: `compilar.bat --upload -p COM3`), o desde el IDE de Arduino.
 
 > Se usa la biblioteca DHT de Adafruit y no DHTesp (*DHT sensor library for ESPx*): con el core ESP32 3.x, DHTesp da timeout en cada lectura y el firmware marca `falla_dht22` aunque el sensor esté bien.
 

@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/bash
 # Compila sketch.ino para ESP32 con arduino-cli y deja el firmware en build/ (lo usa wokwi.toml).
 # arduino-cli exige que la carpeta se llame igual que el .ino, así que se copia a build/sketch/.
 set -e
